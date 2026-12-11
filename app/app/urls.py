@@ -22,4 +22,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # 空字串 '' 代表首頁 /；開頭是首頁的網址，接下來交給 center/urls.py 決定對到哪個 view
     path('', include('center.urls')),
+    path('product/', include('product.urls'))
 ]

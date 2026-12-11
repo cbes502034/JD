@@ -29,7 +29,8 @@
 #     })
 
 from django.shortcuts import render
-from .models import Departments
+# 這一行原本只匯入 Departments；加上 Product，下面的產品清單才拿得到產品資料表
+from .models import Departments, Product
 
 def departments_list(request):
     departments = Departments.objects.all()
@@ -37,3 +38,5 @@ def departments_list(request):
     return render(request, "center/department_list.html", {
         "departments": departments,
     })
+
+

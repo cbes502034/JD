@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'center',   # 自己建的 app（startapp center）；要寫在這裡，Django 才會載入它的 models、範本和後台設定
+    'product',
 ]
 
 MIDDLEWARE = [

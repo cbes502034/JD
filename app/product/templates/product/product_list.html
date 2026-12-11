@@ -1,0 +1,39 @@
+{% comment %}
+product_list.html：產品查詢頁的範本（MTV 的 T）
+- 由 views.py 的 product_list() 用 render() 呼叫，products、keyword 兩個變數從那裡傳進來。
+- {% ... %} 是「指令」，{{ ... }} 是「印出變數的值」，{# ... #} 是單行註解；這些註解不會送到瀏覽器。
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>產品查詢｜JD 系統</title>
+</head>
+<body>
+  <h1>產品查詢</h1>
+
+  {# 搜尋表單：method="get" 會把輸入的字接在網址後面，例如 /products/?q=螺絲 #}
+  <form method="get">
+    {# name="q"：views.py 用 request.GET.get("q") 取值；value 讓輸入框保留剛才輸入的字 #}
+    <input type="text" name="q" value="{{ keyword }}">
+    <button type="submit">搜尋</button>
+  </form>
+
+  {# 有查到資料就畫表格，沒有就顯示「沒有資料」 #}
+  {% if products %}
+  <table border="1">
+    <tr><th>產品名稱</th><th>是否啟用</th><th>建立時間</th></tr>
+    {# for 迴圈：每一筆產品畫成一列，p 代表目前這一筆 #}
+    {% for p in products %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>{{ p.is_active }}</td>
+      <td>{{ p.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>沒有資料</p>
+  {% endif %}
+</body>
+</html>

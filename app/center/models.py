@@ -20,11 +20,18 @@ class Departments(models.Model):
     def __str__(self):
         return f"{self.code} {self.name}"
 
-# # 產品
-# class ProductA(models.Model):
-#     id = models.CharField("產品ID", max_length=20, unique=True)
-#     name = models.CharField("產品名稱", max_length=20, unique=False)
+# 產品
+# 產品
+class Product(models.Model):
+    name = models.CharField("產品名稱", max_length=50)
+    created_at = models.DateTimeField("建立時間", auto_now_add=True)
+    is_active = models.BooleanField("是否啟用", default=False)
 
-#     class Meta:
-#         ordering = ["id"]
-#         verbose_name = ""
+    class Meta:
+        ordering = ["id"]
+        verbose_name = "產品"
+        verbose_name_plural = "產品"
+
+    def __str__(self):
+        return self.name
+        

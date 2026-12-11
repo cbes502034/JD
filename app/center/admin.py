@@ -15,9 +15,13 @@
 #     # list_display：後台清單頁要顯示哪些欄位（名稱要跟 models.py 的欄位名稱一樣）
 #     list_display = ["code", "name", "created_at"]
 
-from .models import Departments
+from .models import Departments, Product
 from django.contrib import admin
 
 @admin.register(Departments)
 class DepartmentsAdmin(admin.ModelAdmin):
     list_display = ["code", "name", "created_at"]
+
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    list_display = ["name", "is_active", "created_at"]

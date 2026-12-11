@@ -25,4 +25,7 @@ from . import views
 
 urlpatterns = [
     path("", views.departments_list, name = "department_list"),
+    # 產品清單：網址 /products/ → views.product_list
+    # 最後的斜線要寫，Django 的慣例是網址結尾有 /（打 /products 也會自動轉到 /products/）
+    # name="product_list"：範本裡可以用 {% url 'product_list' %} 產生這個網址
 ]
