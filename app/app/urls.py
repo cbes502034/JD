@@ -15,8 +15,11 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+# include：把某個 app 自己的網址表整個接進來（例如 center/urls.py）
+from django.urls import include, path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # 空字串 '' 代表首頁 /；開頭是首頁的網址，接下來交給 center/urls.py 決定對到哪個 view
+    path('', include('center.urls')),
 ]

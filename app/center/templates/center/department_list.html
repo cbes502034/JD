@@ -1,0 +1,48 @@
+{% comment %}
+department_list.html：部門清單頁的範本（MTV 的 T）
+- 由 views.py 的 department_list() 用 render() 呼叫，資料從那裡傳進來。
+- 檔案放在 center/templates/center/ 底下，多一層 center/，是為了跟其他 app 的同名範本區分。
+- {% ... %} 是「指令」（判斷、迴圈），{{ ... }} 是「把變數的值印出來」，{# ... #} 是單行註解。
+- 這些 Django 註解不會出現在瀏覽器收到的 HTML 裡。
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  {# 瀏覽器分頁上顯示的標題 #}
+  <title>部門清單｜JD 系統</title>
+  {# 頁面樣式：字型、表格框線、表頭底色 #}
+  <style>
+    body  { font-family: "Microsoft JhengHei", sans-serif; margin: 32px; color: #222; }
+    table { border-collapse: collapse; min-width: 480px; }
+    th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+    th    { background: #f0f3f7; }
+  </style>
+</head>
+<body>
+  <h1>部門清單</h1>
+
+  {# departments 是 views.py 傳進來的變數；有資料才畫表格，沒有資料就顯示下面的提示 #}
+  {% if departments %}
+  <table>
+    {# 表頭 #}
+    <tr><th>部門代碼</th><th>部門名稱</th><th>建立時間</th></tr>
+
+    {# for 迴圈：每一筆部門畫成表格的一列，d 代表目前這一筆 #}
+    {% for d in departments %}
+    <tr>
+      {# d.code、d.name 對應 models.py 的欄位名稱 #}
+      <td>{{ d.code }}</td>
+      <td>{{ d.name }}</td>
+      {# |date:"Y-m-d H:i" 是「過濾器」，把時間格式化成 2026-12-11 09:30 這種樣子 #}
+      <td>{{ d.created_at|date:"Y-m-d H:i" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% else %}
+  {# 資料表是空的時候顯示這段 #}
+  <p>目前還沒有部門資料。請到 <a href="/admin/">管理後台</a> 新增。</p>
+  {% endif %}
+</body>
+</html>
