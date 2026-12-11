@@ -1,5 +1,5 @@
 services: 
-    db_container: 
+    db: 
         image: pgvector/pgvector:0.8.7-pg18
 
         env_file:
@@ -18,7 +18,7 @@ services:
         env_file:
             - .env
         depends_on:
-            - db_container
+            - db
         
 volumes:
     db:
